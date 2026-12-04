@@ -1,8 +1,9 @@
 import { defineStore } from 'pinia'
-import type { Actor } from '~/types/operaciones'
+import type { Actor, Rol } from '~/types/operaciones'
 
 export const useSesion = defineStore('sesion', () => {
   const token = ref('')
+  const rolActivo = ref<Rol>('FISICO')
   const actor = ref<Actor | null>(null)
   const config = useRuntimeConfig()
 
@@ -11,10 +12,15 @@ export const useSesion = defineStore('sesion', () => {
     actor.value = null
   }
 
-  async function api<T>(path: string, options: { method?: 'GET' | 'POST' | 'PUT'; body?: object; responseType?: 'blob' } = {}) {
+  async function api<T>(path: string, options: { method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'; body?: object; responseType?: 'blob' } = {}) {
     try {
       return await $fetch<T>(path, {
-        baseURL: config.public.apiBase, headers: { Authorization: 'Bearer ' + token.value }, ...options,
+        baseURL: config.public.apiBase,
+        headers: {
+          ...(token.value ? { Authorization: 'Bearer ' + token.value } : {}),
+          'X-LDP-Rol': rolActivo.value,
+        },
+        ...options,
       })
     } catch (error) {
       if (error && typeof error === 'object' && 'status' in error && error.status === 401) salir()
@@ -22,13 +28,23 @@ export const useSesion = defineStore('sesion', () => {
     }
   }
 
-  async function entrar(value: string) {
-    token.value = value.trim()
-    try { actor.value = await api<Actor>('/sesion') }
-    catch (error) { salir(); throw error }
+  async function entrar(correo: string, password: string) {
+    const res = await $fetch<{ token: string; actor: Actor }>('/sesion/login', {
+      baseURL: config.public.apiBase,
+      method: 'POST',
+      body: { correo: correo.trim(), password },
+    })
+    token.value = res.token
+    rolActivo.value = res.actor.rol
+    actor.value = res.actor
   }
 
-  return { actor, api, entrar, salir }
+  async function seleccionarRol(rol: Rol) {
+    rolActivo.value = rol
+    actor.value = await api<Actor>('/sesion')
+  }
+
+  return { actor, rolActivo, api, entrar, salir, seleccionarRol }
 })
 
 export function errorVisible(error: unknown): string {

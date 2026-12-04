@@ -1,40 +1,242 @@
 @import "tailwindcss";
 
 :root {
-  font-family: "Segoe UI", system-ui, sans-serif;
-  background: #edf2f1;
-  color: #182d31;
-  accent-color: #076452;
+  /* Paleta oficial Manual de Identidad Corporativa Sterinova */
+  --steri-verde-oscuro: #064852;
+  --steri-verde-profundo: #04323a;
+  --steri-verde-medio: #107d7f;
+  --steri-aguamarina: #1eb9bc;
+  --steri-naranja-oscuro: #f3391c;
+  --steri-naranja: #fa5924;
+  --steri-naranja-2: #fa6b24;
+  --steri-naranja-3: #f6873b;
+  --steri-ambar: #fda83a;
+  --steri-dorado: #f9bb58;
+
+  /* Superficies y neutros */
+  --surface-page: #f5f8f8;
+  --surface-card: #ffffff;
+  --border-subtle: #d6e4e3;
+  --text-main: #122a2e;
+  --text-muted: #516b6e;
+
+  /* Gradientes oficiales (Degradé Átomo y variaciones corporativas) */
+  --grad-atomo: linear-gradient(90deg, #f3391c 0%, #fa5924 22%, #f6873b 38%, #1eb9bc 68%, #107d7f 84%, #064852 100%);
+  --grad-naranja: linear-gradient(135deg, #f3391c 0%, #fa5924 55%, #f6873b 100%);
+  --grad-verde: linear-gradient(135deg, #04323a 0%, #064852 48%, #107d7f 100%);
+  --grad-aguamarina: linear-gradient(135deg, #107d7f 0%, #1eb9bc 100%);
+  --grad-hero: linear-gradient(145deg, #04323a 0%, #064852 42%, #107d7f 82%, #1eb9bc 100%);
+
+  font-family: "Segoe UI", "Helvetica Neue", system-ui, -apple-system, sans-serif;
+  background: var(--surface-page);
+  color: var(--text-main);
+  accent-color: var(--steri-naranja);
   font-synthesis: none;
 }
-body { margin: 0; min-width: 320px; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--surface-page);
+  color: var(--text-main);
+}
+
 a, button { cursor: pointer; }
-:focus-visible { outline: 3px solid #167c6e; outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--steri-aguamarina); outline-offset: 2px; }
+
+/* Barra superior degradé átomo (sello de marca) */
+.atom-ribbon {
+  height: 4px;
+  width: 100%;
+  background: var(--grad-atomo);
+}
+
+.brand-header {
+  background: var(--grad-verde);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 18px rgba(4, 50, 58, 0.18);
+}
+
+.brand-sidebar {
+  background: linear-gradient(180deg, #04323a 0%, #064852 52%, #0c5f65 100%);
+  color: #ffffff;
+  box-shadow: 4px 0 24px rgba(4, 50, 58, 0.12);
+}
+
+.brand-hero {
+  background: var(--grad-hero);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -20% -35% auto;
+  width: 320px;
+  height: 320px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(250, 89, 36, 0.28) 0%, rgba(250, 89, 36, 0) 70%);
+  pointer-events: none;
+}
+
+.nav-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  padding: .62rem .85rem;
+  border-radius: .6rem;
+  font-size: .875rem;
+  font-weight: 500;
+  color: #cde6e7;
+  text-align: left;
+  transition: background-color .15s ease, color .15s ease, transform .12s ease;
+}
+
+.nav-item:hover {
+  background: rgba(30, 185, 188, 0.16);
+  color: #ffffff;
+}
+
+.nav-item--active {
+  background: linear-gradient(90deg, rgba(250, 89, 36, 0.24) 0%, rgba(30, 185, 188, 0.18) 100%);
+  color: #ffffff;
+  font-weight: 650;
+  box-shadow: inset 3.5px 0 0 var(--steri-naranja);
+}
+
 input:not([type=checkbox]), select, textarea {
   display: block;
   width: 100%;
-  padding: .65rem .75rem;
+  padding: .64rem .82rem;
   min-height: 2.65rem;
-  margin-top: .25rem;
-  border: 1px solid #a5b9b5;
-  border-radius: .4rem;
-  background: #fff;
-  color: #182d31;
+  margin-top: .28rem;
+  border: 1px solid #bfd4d4;
+  border-radius: .55rem;
+  background: #ffffff;
+  color: var(--text-main);
+  transition: border-color .15s ease, box-shadow .15s ease;
 }
-label { display: block; font-size: .875rem; font-weight: 600; }
+
+input:not([type=checkbox]):focus, select:focus, textarea:focus {
+  border-color: var(--steri-aguamarina);
+  box-shadow: 0 0 0 3px rgba(30, 185, 188, 0.18);
+  outline: none;
+}
+
+label {
+  display: block;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--steri-verde-oscuro);
+  text-align: left;
+}
+
 fieldset { min-width: 0; }
-.btn { padding: .65rem 1rem; border-radius: .4rem; font-weight: 650; background: #076452; color: #fff; }
-.btn:hover { background: #064f43; }
-.btn:disabled { opacity: .62; cursor: wait; }
-.btn-outline { padding: .58rem .8rem; border: 1px solid #a5b9b5; border-radius: .4rem; font-weight: 650; color: #155449; }
-.btn-outline:hover { background: #e4f0eb; }
-.panel { border: 1px solid #ccd9d6; border-radius: .8rem; background: #fff; }
-.tag { display: inline-block; padding: .2rem .56rem; border-radius: .28rem; background: #e4efeb; color: #194e42; font-size: .8rem; font-weight: 650; }
-.tag--urgent { background: #fce8df; color: #842f18; }
+
+/* Botón primario corporativo (Naranja Sterinova con gradiente) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .64rem 1.15rem;
+  border-radius: .55rem;
+  font-weight: 650;
+  background: var(--grad-naranja);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(243, 57, 28, 0.24);
+  transition: filter .15s ease, transform .1s ease, box-shadow .15s ease;
+}
+.btn:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 6px 16px rgba(243, 57, 28, 0.3);
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .6; cursor: wait; }
+
+/* Botón secundario en Verde Oscuro / Aguamarina */
+.btn-teal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .64rem 1.15rem;
+  border-radius: .55rem;
+  font-weight: 650;
+  background: var(--grad-verde);
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(6, 72, 82, 0.22);
+  transition: filter .15s ease, transform .1s ease;
+}
+.btn-teal:hover { filter: brightness(1.08); }
+.btn-teal:active { transform: translateY(1px); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding: .56rem .92rem;
+  border: 1px solid #b8d0d0;
+  border-radius: .55rem;
+  font-weight: 650;
+  background: #ffffff;
+  color: var(--steri-verde-oscuro);
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.btn-outline:hover {
+  background: #eaf7f7;
+  border-color: var(--steri-aguamarina);
+  color: var(--steri-verde-medio);
+}
+
+.panel {
+  border: 1px solid var(--border-subtle);
+  border-radius: .9rem;
+  background: var(--surface-card);
+  box-shadow: 0 2px 10px rgba(6, 72, 82, 0.05);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .22rem .62rem;
+  border-radius: 999px;
+  background: #e5f6f6;
+  color: var(--steri-verde-oscuro);
+  font-size: .76rem;
+  font-weight: 650;
+}
+.tag--orange { background: #fff0ea; color: var(--steri-naranja-oscuro); }
+.tag--amber { background: #fff6e5; color: #b45309; }
+.tag--urgent { background: #fde7e2; color: #c22710; }
+
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: .88rem; }
-th, td { padding: .72rem .8rem; border-bottom: 1px solid #e2e9e7; }
-th { background: #edf4f1; white-space: nowrap; }
+th, td { padding: .76rem .9rem; border-bottom: 1px solid #e6efef; }
+th {
+  background: linear-gradient(180deg, #eff8f8 0%, #e5f2f2 100%);
+  color: var(--steri-verde-oscuro);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+tbody tr:hover { background: #f7fcfc; }
 tbody tr:last-child td { border-bottom: 0; }
-.error { color: #892d19; background: #fff0eb; padding: .65rem .85rem; border-radius: .4rem; }
 
+.error {
+  color: #a6220e;
+  background: #fff1ed;
+  border: 1px solid #f7c3b5;
+  border-left: 4px solid var(--steri-naranja-oscuro);
+  padding: .7rem .9rem;
+  border-radius: .55rem;
+  font-size: .875rem;
+}

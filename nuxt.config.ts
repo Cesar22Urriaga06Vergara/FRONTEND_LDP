@@ -8,5 +8,14 @@ export default defineNuxtConfig({
   $production: { nitro: { noExternals: true } },
   vite: { plugins: [tailwindcss()] },
   runtimeConfig: { public: { apiBase: 'http://127.0.0.1:3002/api' } },
-  app: { head: { htmlAttrs: { lang: 'es-CO' }, title: 'Operaciones LDP | Sterinova' } },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'es-CO' },
+      title: 'Operaciones LDP | Sterinova',
+      link: [
+        { rel: 'icon', type: 'image/png', href: '/favicon.png' },
+        { rel: 'apple-touch-icon', href: '/favicon.png' },
+      ],
+    },
+  },
 })
